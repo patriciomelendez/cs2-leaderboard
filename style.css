@@ -33,7 +33,7 @@ body {
 }
 
 .app {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -84,6 +84,7 @@ body.kiosk .tabs { display: none; }
   align-items: center;
   justify-content: center;
   padding: 32px 16px;
+  overflow-y: auto;
 }
 
 .card {
@@ -231,14 +232,21 @@ body.kiosk .tabs { display: none; }
 /* ---------- Leaderboard tab ---------- */
 #panel-leaderboard {
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   background: radial-gradient(ellipse at 50% 0%, #161c26 0%, #05070a 70%);
   padding: 0;
+  min-height: 0;
 }
 
+/* Height-driven "letterboxing": the stage always fits inside the viewport,
+   whether it's an exact 1080x1920 kiosk screen or a wide desktop browser
+   used to preview it. Sizing by width alone made the box taller than short/
+   wide viewports, pushing the rows off-screen. */
 .lb-stage {
-  width: 100%;
+  height: 100%;
+  width: auto;
   max-width: 1080px;
+  max-height: 100%;
   aspect-ratio: 9 / 16;
   margin: 0 auto;
   display: flex;
@@ -294,7 +302,7 @@ body.kiosk .tabs { display: none; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   padding: 16px 28px 16px;
   overflow: hidden;
