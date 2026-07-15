@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>CS2 Activation — Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="register">Register Player</button>
+      <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+    </div>
+
+    <!-- REGISTER TAB -->
+    <div id="panel-register" class="tab-panel active">
+      <div class="card">
+
+        <!-- Step 1: registration form -->
+        <div id="step-form">
+          <h1 class="card-title">Player Sign-Up</h1>
+          <p class="card-sub">Fill in the player's info to start</p>
+
+          <form id="register-form">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="telegram">Telegram</label>
+              <input id="telegram" name="telegram" type="text" placeholder="@username" autocomplete="off" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Register &amp; Start Match</button>
+            <div id="form-status" class="status-msg"></div>
+          </form>
+        </div>
+
+        <!-- Step 2: score entry -->
+        <div id="step-score" style="display:none;">
+          <h1 class="card-title">Match Finished</h1>
+          <p class="card-sub">Enter the final score for this player</p>
+          <div class="player-tag" id="score-player-name">—</div>
+
+          <form id="score-form">
+            <div class="field">
+              <label for="score">Final Score</label>
+              <input id="score" name="score" type="number" class="score-input" inputmode="numeric" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Score</button>
+            <button type="button" id="btn-cancel-score" class="btn btn-secondary">Cancel / Back</button>
+            <div id="score-status" class="status-msg"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LEADERBOARD TAB -->
+    <div id="panel-leaderboard" class="tab-panel">
+      <div class="lb-stage">
+        <div class="lb-header">
+          <div class="lb-kicker">Top Frags</div>
+          <h2 class="lb-title"><span>CS2</span> LEADERBOARD</h2>
+        </div>
+        <div class="lb-list" id="lb-list">
+          <div class="lb-empty">No scores yet — be the first!</div>
+        </div>
+        <div class="lb-footer"><span class="dot"></span>Live &middot; updates automatically</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
