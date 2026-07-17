@@ -25,13 +25,6 @@
     btn.addEventListener("click", () => activateTab(btn.dataset.tab));
   });
 
-  // Deep link: index.html#leaderboard opens straight to the display tab (kiosk screen),
-  // hiding the tab bar so the board uses the full 1080x1920 canvas edge-to-edge.
-  if (window.location.hash === "#leaderboard") {
-    document.body.classList.add("kiosk");
-    activateTab("leaderboard");
-  }
-
   // ---------- API helper ----------
   // Apps Script Web Apps don't handle CORS preflight (OPTIONS), so POST bodies
   // are sent as text/plain to keep the request a CORS "simple request".
@@ -183,5 +176,14 @@
   function stopPolling() {
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = null;
+  }
+
+  // Deep link: index.html#leaderboard opens straight to the display tab (kiosk screen),
+  // hiding the tab bar so the board uses the full 1080x1920 canvas edge-to-edge.
+  // This runs last so every const/function above (lbList, loadLeaderboard, etc.)
+  // is already initialized before activateTab() can reach for them.
+  if (window.location.hash === "#leaderboard") {
+    document.body.classList.add("kiosk");
+    activateTab("leaderboard");
   }
 })();
